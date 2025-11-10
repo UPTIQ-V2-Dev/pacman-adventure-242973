@@ -1,0 +1,48 @@
+#!/bin/bash
+# Simple pnpm wrapper that uses npm instead
+# This is a fallback solution when pnpm is not available
+
+case "$1" in
+  "install")
+    echo "Using npm install instead of pnpm install..."
+    npm install
+    ;;
+  "build")
+    echo "Using npm run build instead of pnpm build..."
+    npm run build
+    ;;
+  "dev")
+    echo "Using npm run dev instead of pnpm dev..."
+    npm run dev
+    ;;
+  "preview")
+    echo "Using npm run preview instead of pnpm preview..."
+    npm run preview
+    ;;
+  "eslint" | "run" | "lint")
+    echo "Using npm run lint instead of pnpm eslint..."
+    npm run lint
+    ;;
+  "prettier")
+    echo "Using npm run prettier instead of pnpm prettier..."
+    npm run prettier
+    ;;
+  "test")
+    echo "Using npm run test instead of pnpm test..."
+    npm run test
+    ;;
+  "add")
+    shift
+    echo "Using npm install $@ instead of pnpm add..."
+    npm install "$@"
+    ;;
+  "remove")
+    shift
+    echo "Using npm uninstall $@ instead of pnpm remove..."
+    npm uninstall "$@"
+    ;;
+  *)
+    echo "Running npm with args: $@"
+    npm "$@"
+    ;;
+esac
